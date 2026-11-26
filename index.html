@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<h1>Welcome to My Page</h1>
+<p>Click the button to see the result.</p>
+<button type="button" id="btn1">Click Me</button>
+<p id="update">Your message will appear here.</p>
+
+<h2>Forms Submission</h2>
+<form>
+<label for="fname">First Name</label>
+<input type="text" id="fname" name="fname"><br>
+<label for="lname">Last Name</label>
+<input type="text" id="lname" name="lname"><br>
+<input id="btn2" type="submit" value="Submit">
+</form>
+<p id="showinfo"></p>
+
+
+<h3>Digital Clock</h3>
+<p id="Id_Clock"></p>
+<button type="button" id="start">Start Clock</button>
+<button type="button" id="stop">Stop Clock</button>
+
+<script>
+
+let count=0;
+const btn=document.getElementById("btn1");
+btn.addEventListener("click",function(){
+  count++;
+  if(count==1){
+    const up1=document.getElementById("update");
+    up1.textContent="Welcome Home";
+  } else if(count==2){
+    const up1=document.getElementById("update");
+    up1.textContent="Clicked Twice";
+  }
+}
+)
+const forms=document.querySelector("form");
+forms.addEventListener("submit",function(e)
+{
+e.preventDefault();
+const firstnam=document.getElementById("fname");
+const lastnam=document.getElementById("lname");
+let a=firstnam.value;
+let b=lastnam.value;
+const output=document.getElementById("showinfo");
+output.textContent=(a + " " + b);
+}
+)
+
+function timecell(){
+const time=document.getElementById("Id_Clock");
+let now=new Date();
+let d=now.getHours(); 
+let e=now.getMinutes();
+let f=now.getSeconds();
+time.textContent=(d + ":PM  " + e + ":MIN " + f + ":SEC");
+}
+let k;
+
+const start=document.getElementById("start");
+start.addEventListener("click", function(saad) {
+  k = setInterval(timecell, 1000);
+})
+
+const stop=document.getElementById("stop");
+stop.addEventListener("click", function(asad) {
+    clearInterval(k);
+    console.log("Clock stopped");
+});
+
+</script>
+</body>
+
+</html>
+
+<!---
+<script>
+  const heading=document.getElementById("head");
+  heading.innerHTML="Learning Dom";
+  const mypara=document.getElementById("demo");
+  mypara.innerHTML="Hi document is here";
+  mypara.style.color="blue";
+  document.querySelector("h2").textContent="HELLOW";
+  document.querySelector("p").textContent="I understand DOM basics";
+  </script>-->
