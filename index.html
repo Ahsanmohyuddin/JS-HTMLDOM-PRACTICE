@@ -78,6 +78,30 @@ stop.addEventListener("click", function(asad) {
     console.log("Clock stopped");
 });
 
+// learning the promises and fetch and then catch finally 
+let a=23;
+let b=22;
+let c=a*b;
+
+// async function result(){
+//   let resultfromserver=await fetch("file:///C:/Users/SSC/Desktop/Stripe/index.html");
+//   console.log(resultfromserver);
+// }
+
+// result();
+
+fetch("Stripe/index.html")
+.then((data)=>{
+  console.log(data);
+})
+.catch((error)=>{
+  console.log(error);
+})
+.finally((result)=>{
+  console.log(result);
+})
+
+console.log(c);
 </script>
 </body>
 
