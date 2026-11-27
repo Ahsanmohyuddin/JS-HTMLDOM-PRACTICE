@@ -81,29 +81,63 @@ stop.addEventListener("click", function(asad) {
 // learning the promises and fetch and then catch finally
 
 
-let a=23;
-let b=22;
-let c=a*b;
+// let a=23;
+// let b=22;
+// let c=a*b;
 
-// async function result(){
-//   let resultfromserver=await fetch("file:///C:/Users/SSC/Desktop/Stripe/index.html");
-//   console.log(resultfromserver);
-// }
+// // async function result(){
+// //   let resultfromserver=await fetch("file:///C:/Users/SSC/Desktop/Stripe/index.html");
+// //   console.log(resultfromserver);
+// // }
 
-// result();
+// // result();
 
-fetch("Stripe/index.html")
-.then((data)=>{
-  console.log(data);
-})
-.catch((error)=>{
-  console.log(error);
-})
-.finally((result)=>{
-  console.log(result);
-})
+// fetch("Stripe/index.html")
+// .then((data)=>{
+//   console.log(data);
+// })
+// .catch((error)=>{
+//   console.log(error);
+// })
+// .finally((result)=>{
+//   console.log(result);
+// })
 
-console.log(c);
+// console.log(c);
+
+const satart = performance.now();
+// Your matrix multiplication code here
+const a=[
+[2,5,7],
+[5,3,1],
+[6,4,3]
+];
+
+const b=[
+[6,1,3],
+[8,2,6],
+[6,1,2]
+];
+
+let c=[];
+
+for(let i=0; i<a.length; i++ ){
+  c[i] = [];
+
+  for(let j=0; j<b.length; j++){
+  let sum =0;
+
+for(k=0; k<b.length; k++){
+sum +=a[i][k]*b[k][j];
+}
+c[i][j] = sum;
+  }
+  }
+console.table(c);
+
+const end = performance.now();
+
+console.log("Execution Time:", end - satart, "ms");
 </script>
 </body>
 
