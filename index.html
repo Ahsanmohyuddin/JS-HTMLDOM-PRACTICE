@@ -118,6 +118,58 @@ stop.addEventListener("click", function(asad) {
 // task();
 
 
+// const satart = performance.now();
+// const a=[
+// [2,5,7],
+// [5,3,1],
+// [6,4,3]
+// ];
+
+// const b=[
+// [6,1,3],
+// [8,2,6],
+// [6,1,2]
+// ];
+
+// let c=[];
+// let promises=[];
+// for(let i=0; i<a.length; i++ ){
+//   c[i] = [];
+
+//   let onestep=new  Promise((resolve, reject)=>{
+//   setTimeout(resolve, 1000, "First" );
+//    })
+//    promises.push(onestep);
+
+//   for(let j=0; j<b.length; j++){
+//   let sum =0;
+//   let twostep=new  Promise((resolve, reject)=>{
+//   setTimeout(resolve, 2000, "second" );
+  
+//  })
+//  promises.push(twostep);
+// for(k=0; k<b.length; k++){
+//   let thirdstep=new  Promise((resolve, reject)=>{
+//   setTimeout(resolve, 2000, "third" );
+//     })
+//     promises.push(thirdstep);
+// sum +=a[i][k]*b[k][j];
+// }
+
+// c[i][j] = sum;
+//   }
+//   }
+// Promise.all(promises)
+// .then((values)=>{
+//   console.log("sum", values);
+//   console.table(c)
+// })
+
+// const end = performance.now();
+// console.log("Execution Time:", end - satart, "ms");
+
+
+
 const satart = performance.now();
 const a=[
 [2,5,7],
@@ -137,20 +189,20 @@ for(let i=0; i<a.length; i++ ){
   c[i] = [];
 
   let onestep=new  Promise((resolve, reject)=>{
-  setTimeout(resolve, 1000, "First" );
+  setTimeout(resolve,"First" );
    })
    promises.push(onestep);
 
   for(let j=0; j<b.length; j++){
   let sum =0;
   let twostep=new  Promise((resolve, reject)=>{
-  setTimeout(resolve, 2000, "second" );
+  setTimeout(resolve,"second" );
   
  })
  promises.push(twostep);
 for(k=0; k<b.length; k++){
   let thirdstep=new  Promise((resolve, reject)=>{
-  setTimeout(resolve, 2000, "third" );
+  setTimeout(resolve,"third" );
     })
     promises.push(thirdstep);
 sum +=a[i][k]*b[k][j];
@@ -163,10 +215,12 @@ Promise.all(promises)
 .then((values)=>{
   console.log("sum", values);
   console.table(c)
+  const end = performance.now();
+console.log("Execution Time:", end - satart, "ms");
+
 })
 
-const end = performance.now();
-console.log("Execution Time:", end - satart, "ms");
+
 
 </script>
 </body>
