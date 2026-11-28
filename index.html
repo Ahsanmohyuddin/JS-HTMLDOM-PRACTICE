@@ -108,6 +108,7 @@ stop.addEventListener("click", function(asad) {
 
 
 
+
 // function task(){
 //   setTimeout("task()", 2000);
 // fetch("https://www.youtube.com/");
@@ -118,7 +119,6 @@ stop.addEventListener("click", function(asad) {
 
 
 const satart = performance.now();
-
 const a=[
 [2,5,7],
 [5,3,1],
@@ -139,20 +139,20 @@ for(let i=0; i<a.length; i++ ){
   let onestep=new  Promise((resolve, reject)=>{
   setTimeout(resolve, 1000, "First" );
    })
-   
+   promises.push(onestep);
 
   for(let j=0; j<b.length; j++){
   let sum =0;
   let twostep=new  Promise((resolve, reject)=>{
-  setTimeout(resolve, 2000, "First" );
+  setTimeout(resolve, 2000, "second" );
   
  })
- 
+ promises.push(twostep);
 for(k=0; k<b.length; k++){
   let thirdstep=new  Promise((resolve, reject)=>{
-  setTimeout(resolve, 2000, "First" );
+  setTimeout(resolve, 2000, "third" );
     })
-   
+    promises.push(thirdstep);
 sum +=a[i][k]*b[k][j];
 }
 
@@ -161,7 +161,7 @@ c[i][j] = sum;
   }
 Promise.all(promises)
 .then((values)=>{
-  console.log("All promise", values);
+  console.log("sum", values);
   console.table(c)
 })
 
