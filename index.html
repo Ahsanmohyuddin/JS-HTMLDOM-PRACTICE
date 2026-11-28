@@ -105,7 +105,19 @@ stop.addEventListener("click", function(asad) {
 
 // console.log(c);
 
-// const satart = performance.now();
+
+
+
+// function task(){
+//   setTimeout("task()", 2000);
+// fetch("https://www.youtube.com/");
+// console.log(task);
+// console.log("task completed")
+// };
+// task();
+
+
+const satart = performance.now();
 
 const a=[
 [2,5,7],
@@ -120,37 +132,41 @@ const b=[
 ];
 
 let c=[];
-
+let promises=[];
 for(let i=0; i<a.length; i++ ){
   c[i] = [];
 
+  let onestep=new  Promise((resolve, reject)=>{
+  setTimeout(resolve, 1000, "First" );
+   })
+   
+
   for(let j=0; j<b.length; j++){
   let sum =0;
-
+  let twostep=new  Promise((resolve, reject)=>{
+  setTimeout(resolve, 2000, "First" );
+  
+ })
+ 
 for(k=0; k<b.length; k++){
-
+  let thirdstep=new  Promise((resolve, reject)=>{
+  setTimeout(resolve, 2000, "First" );
+    })
+   
 sum +=a[i][k]*b[k][j];
 }
 
 c[i][j] = sum;
   }
   }
-console.table(c);
+Promise.all(promises)
+.then((values)=>{
+  console.log("All promise", values);
+  console.table(c)
+})
 
 const end = performance.now();
 console.log("Execution Time:", end - satart, "ms");
-
-// function task(){
-//   setTimeout("task()", 2000);
-// fetch("https://www.youtube.com/");
-// console.log(task);
-// console.log("task completed")
-// };
-// task();
-// let promise= new Promise((resolve,reject)=>{
-// console.log("I am Promise");
-// resolve(123);
-// });
 
 </script>
 </body>
